@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 
 const API_URL = import.meta.env.VITE_API_URL || '/api'
+const IS_DEMO = import.meta.env.VITE_DEMO_MODE === 'true'
 
 export default function Login({ onSuccess }) {
   const [username, setUsername] = useState('')
@@ -84,6 +85,32 @@ export default function Login({ onSuccess }) {
             {loading ? 'Ingresando…' : 'INICIAR SESIÓN'}
           </button>
         </form>
+
+        {IS_DEMO && (
+          <div className="mt-5 pt-4 border-t border-gray-200 space-y-2">
+            <p className="text-xs font-semibold text-center text-indigo-700 uppercase tracking-wide">
+              Acceso Demo Interactivo
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => { setUsername('admin'); setPassword('admin123'); setError('') }}
+                className="text-left p-2.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition text-xs"
+              >
+                <div className="font-bold text-indigo-900">Administrador</div>
+                <div className="text-indigo-700 font-mono">admin / admin123</div>
+              </button>
+              <button
+                type="button"
+                onClick={() => { setUsername('vendedor'); setPassword('vendedor123'); setError('') }}
+                className="text-left p-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 transition text-xs"
+              >
+                <div className="font-bold text-blue-900">Vendedor</div>
+                <div className="text-blue-700 font-mono">vendedor / vendedor123</div>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )
