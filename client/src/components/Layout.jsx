@@ -219,6 +219,13 @@ export default function Layout({
           </div>
         </header>
 
+        {/* Demo Read-Only Banner */}
+        {import.meta.env.VITE_DEMO_MODE === 'true' && (
+          <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900 font-semibold flex items-center justify-between gap-2">
+            <span>👁️ Modo Demo (Solo Visualización) — Puedes explorar todos los módulos y reportes; el guardado y modificación de registros está deshabilitado.</span>
+          </div>
+        )}
+
         {/* Content */}
         <main className="p-4">{children}</main>
       </div>

@@ -50,6 +50,18 @@ async function startServer() {
   app.use(express.static(path.join(process.cwd(), 'public')));
   app.use('/uploads', express.static(path.join(process.cwd(), 'public', 'uploads')));
 
+  // Strict read-only guard for Demo deployments (allows viewing all modules without mutating data)
+  if (process.env.DEMO_READ_ONLY === 'true') {
+    app.use('/api', (req, res, next) => {
+      const method = req.method.toUpperCase();
+      if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return next();
+      if (method === 'POST' && (req.path === '/auth/login' || req.path === '/auth/logout')) return next();
+      return res.status(403).json({
+        error: 'Modo Demo (Solo Visualización): no se permite crear, editar ni eliminar registros en esta vista.',
+      });
+    });
+  }
+
   // API router
   app.use('/api', apiRouter);
 
